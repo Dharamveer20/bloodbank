@@ -9,13 +9,13 @@ function CreateDoctor() {
   const [locations, setLocations] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/location/locations")
+    fetch("http://localhost:8090/api/location/locations")
       .then((response) => response.json())
       .then((data) => setLocations(data));
   }, []);
 
   function signUpHandler(signUpData) {
-    fetch("http://localhost:8080/api/admin/doctor", {
+    fetch("http://localhost:8090/api/admin/doctor", {
       method: "POST",
       body: JSON.stringify(signUpData),
       headers: {

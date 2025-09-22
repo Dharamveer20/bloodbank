@@ -11,7 +11,7 @@ function AllDoctorsPage() {
 
   function fetchDoctors() {
     setIsLoading(true);
-    fetch("http://localhost:8080/api/admin/doctors")
+    fetch("http://localhost:8090/api/admin/doctors")
       .then((response) => {
         return response.json();
       })

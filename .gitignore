@@ -1,0 +1,27 @@
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+.cache/
+
+# Build
+dist/
+build/
+out/
+*.log
+
+# IntelliJ / Eclipse / VS Code settings
+.idea/
+*.iml
+.vscode/
+
+# Spring Boot
+target/
+*.jar
+*.war
+
+# OS files
+.DS_Store
+Thumbs.db
+
+BloodReserve Detail.pdf

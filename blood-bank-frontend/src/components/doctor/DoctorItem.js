@@ -14,7 +14,7 @@ function DoctorItem(props) {
   });
 
   function deleteHandler() {
-    fetch(`http://localhost:8080/api/admin/doctors/${props.id}`, {
+    fetch(`http://localhost:8090/api/admin/doctors/${props.id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -42,7 +42,7 @@ function DoctorItem(props) {
   }
 
   function confirmEditHandler() {
-    fetch(`http://localhost:8080/api/admin/doctors/${props.id}`, {
+    fetch(`http://localhost:8090/api/admin/doctors/${props.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

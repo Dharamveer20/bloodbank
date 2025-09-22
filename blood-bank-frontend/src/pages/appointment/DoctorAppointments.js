@@ -18,10 +18,10 @@ function DoctorAppointmentsPage() {
     setIsLoading(true);
     let url;
     if (showAll) {
-      url = `http://localhost:8080/api/appointment/doctor/${localStorage.userId}?page=${page}&size=${itemsPerPage}`;
+      url = `http://localhost:8090/api/appointment/doctor/${localStorage.userId}?page=${page}&size=${itemsPerPage}`;
     } else {
       const formattedDate = format(selectedDate, "yyyy-MM-dd");
-      url = `http://localhost:8080/api/appointment/doctor/${localStorage.userId}/${formattedDate}`;
+      url = `http://localhost:8090/api/appointment/doctor/${localStorage.userId}/${formattedDate}`;
     }
     fetch(url)
       .then((response) => {

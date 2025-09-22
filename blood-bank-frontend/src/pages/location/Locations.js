@@ -8,7 +8,7 @@ function LocationsPage() {
   useEffect(() => {
     setIsLoading(true);
     fetch(
-      "http://localhost:8080/api/location/locations"
+      "http://localhost:8090/api/location/locations"
     )
       .then((response) => {
         return response.json();

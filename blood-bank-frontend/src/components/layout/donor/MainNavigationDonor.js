@@ -13,7 +13,7 @@ function MainNavigationDonor() {
 
   const logoutHandler = () => {
     // Call logout endpoint
-    fetch("http://localhost:8080/user/logout", {
+    fetch("http://localhost:8090/user/logout", {
       method: "POST",
       //   credentials: 'include',
       body: JSON.stringify(logOutData),
@@ -34,25 +34,25 @@ function MainNavigationDonor() {
     });
   };
 
-  const deleteHandler = () => {
-    fetch(`http://localhost:8080/api/donor/${logOutData.userId}`, {
-      method: "DELETE",
-    })
-      .then((response) => {
-        if (response.ok) {
-          localStorage.removeItem("token");
-          localStorage.removeItem("userType");
-          localStorage.removeItem("userId");
+  // const deleteHandler = () => {
+  //   fetch(`http://localhost:8090/api/donor/${logOutData.userId}`, {
+  //     method: "DELETE",
+  //   })
+  //     .then((response) => {
+  //       if (response.ok) {
+  //         localStorage.removeItem("token");
+  //         localStorage.removeItem("userType");
+  //         localStorage.removeItem("userId");
 
-          navigate("/login");
-        } else {
-          console.error("Account deletion failed");
-        }
-      })
-      .catch((error) => {
-        console.error("An error occurred:", error);
-      });
-  };
+  //         navigate("/login");
+  //       } else {
+  //         console.error("Account deletion failed");
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       console.error("An error occurred:", error);
+  //     });
+  // };
 
   return (
     <header className={classes.header}>
@@ -81,9 +81,9 @@ function MainNavigationDonor() {
             <Link to="/donor/appointments">Appointments</Link>
           </li>
           <li>
-            <Link to="/login" onClick={deleteHandler}>
+            {/* <Link to="/login" onClick={deleteHandler}>
               Delete Account
-            </Link>
+            </Link> */}
           </li>
           <li>
             <Link to="/login" onClick={logoutHandler}>

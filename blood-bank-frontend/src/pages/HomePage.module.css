@@ -1,0 +1,18 @@
+.hero{
+  position:relative;
+  width:100%;
+  height:calc(100vh - 4.5rem);   /* full screen minus header height */
+  background:url("https://static.vecteezy.com/system/resources/previews/008/191/708/original/human-blood-donate-and-heart-rate-on-white-background-free-vector.jpg") center/cover no-repeat;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:clamp(2rem, 5vw, 3.2rem);
+  color:#7a0b0b;
+  font-weight:700;
+  margin:0;
+}

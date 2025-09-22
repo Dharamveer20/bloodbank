@@ -8,7 +8,7 @@ function LocationList(props) {
         <LocationItem
           key={location.id}
           id={location.id}
-          photo={location.photo}
+          photo={location.photo}D
           name={location.name}
           address={location.address}
           startOperatingHours={location.startOperatingHours}

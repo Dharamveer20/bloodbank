@@ -23,7 +23,7 @@ function LocationItem(props) {
   const openHandler = () => {
     setLoading(true);
     setSelectedDate(null);
-    fetch(`http://localhost:8080/api/location/${props.id}/available-dates`)
+    fetch(`http://localhost:8090/api/location/${props.id}/available-dates`)
       .then((response) => {
         return response.json();
       })
@@ -55,7 +55,7 @@ function LocationItem(props) {
     const donorId = localStorage.getItem("userId");
     const data = { donorId, locationId, date, checked }; // JSON
 
-    fetch("http://localhost:8080/api/appointment/create", {
+    fetch("http://localhost:8090/api/appointment/create", {
       method: "POST",
       body: JSON.stringify(data),
       headers: {

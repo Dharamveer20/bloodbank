@@ -7,7 +7,7 @@ function SignUp() {
   const navigate = useNavigate();
 
   function signUpHandler(signUpData) {
-    fetch("http://localhost:8080/api/donor/signup", {
+    fetch("http://localhost:8090/api/donor/signup", {
       method: "POST",
       body: JSON.stringify(signUpData),
       headers: {

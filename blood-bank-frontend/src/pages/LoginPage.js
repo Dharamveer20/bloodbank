@@ -7,7 +7,7 @@ function LoginPage() {
   const navigate = useNavigate();
 
   function loginHandler(loginData) {
-    fetch("http://localhost:8080/user/login", {
+    fetch("http://localhost:8090/user/login", {
       method: "POST",
       body: JSON.stringify(loginData),
       headers: {

@@ -12,7 +12,7 @@ function MainNavigationAdmin() {
   };
 
   const logoutHandler = () => {
-    fetch("http://localhost:8080/user/logout", {
+    fetch("http://localhost:8090/user/logout", {
       method: "POST",
       //   credentials: 'include',
       body: JSON.stringify(logOutData),
@@ -35,8 +35,8 @@ function MainNavigationAdmin() {
   return (
     <header className={classes.header}>
       <div className={classes.logo}>Admin Page</div>
-      <div>{localStorage.getItem("userType")}</div>
-      <div>{localStorage.getItem("userId")}</div>
+      {/* <div>{localStorage.getItem("userType")}</div> */}
+      {/* <div>{localStorage.getItem("userId")}</div> */}
       <nav>
         <ul>
           <li>

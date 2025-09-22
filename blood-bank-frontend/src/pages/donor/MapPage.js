@@ -8,7 +8,7 @@ function MapPage() {
 
   useEffect(() => {
     setIsLoading(true);
-    fetch("http://localhost:8080/api/location/locations")
+    fetch("http://localhost:8090/api/location/locations")
       .then((response) => {
         return response.json();
       })

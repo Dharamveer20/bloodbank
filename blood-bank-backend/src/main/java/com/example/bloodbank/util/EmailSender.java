@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class EmailSender implements MessageSender{
 
-    private EmailService emailService;
+    private final EmailService emailService;
 
     public EmailSender(EmailService emailService) {
         this.emailService = emailService;

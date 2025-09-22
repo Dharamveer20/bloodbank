@@ -13,7 +13,7 @@ function MainNavigationDoctor() {
       };
 
     const logoutHandler = () => {
-        fetch("http://localhost:8080/user/logout", {
+        fetch("http://localhost:8090/user/logout", {
           method: "POST",
           body: JSON.stringify(logOutData),
           headers: {

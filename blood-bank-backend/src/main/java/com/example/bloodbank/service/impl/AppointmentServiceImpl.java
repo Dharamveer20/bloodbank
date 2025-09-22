@@ -112,7 +112,6 @@ public class AppointmentServiceImpl implements AppointmentService {
                 .collect(Collectors.toList());
     }
 
-
     public List<Appointment2DTO> getAppointmentsForLocation(Long locationId) {
         return appointmentRepository.findAllByLocationId(locationId)
                 .stream()

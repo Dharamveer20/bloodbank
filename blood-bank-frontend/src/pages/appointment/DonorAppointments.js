@@ -9,7 +9,7 @@ function DonorAppointmentsPage() {
     useEffect( () => {
         setIsLoading(true);
         fetch (
-            `http://localhost:8080/api/appointment/donor/${localStorage.userId}`
+            `http://localhost:8090/api/appointment/donor/${localStorage.userId}`
         )
         .then((response) => {
             return response.json();

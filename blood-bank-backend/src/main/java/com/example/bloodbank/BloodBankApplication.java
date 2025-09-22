@@ -18,10 +18,15 @@ import com.example.bloodbank.service.impl.AdminServiceImpl;
 import com.example.bloodbank.service.impl.DonorServiceImpl;
 import com.example.bloodbank.service.impl.TokenServiceImpl;
 import com.example.bloodbank.service.impl.UserServiceImpl;
+import org.apache.catalina.filters.CorsFilter;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.Map;
 import java.util.Optional;
@@ -57,10 +62,10 @@ public class BloodBankApplication {
 	@Bean
 	public CommandLineRunner initLocations(LocationRepository locationRepository) {
 		return (args) -> {
-			addLocationIfNotExists(locationRepository, "Centrul Regina Maria", "123 Main Street", "10:00", "16:00", 3, "https://cdn-bclkh.nitrocdn.com/bDwrEnpCkesQjiaYFlzXOvguluYtHzzL/assets/images/optimized/rev-429a526/wp-content/uploads/2019/10/goodwill-houston-location-img.jpg", 46.771378892780525, 23.604860993051147);
-			addLocationIfNotExists(locationRepository, "Centrul de Recoltare Nr 16", "456 Oak Avenue", "09:00", "17:00", 20, "https://www.goodwill.ab.ca/wp-content/uploads/2021/05/Meadows-Donation-centre-small-1024x683.jpg");
-			addLocationIfNotExists(locationRepository, "Centrul de Recoltare Nr 18", "789 Pine Road", "08:00", "18:00", 15, "https://www.blueroutemall.co.za/storage/app/uploads/public/60f/e97/caa/thumb_1123_571_384_0_0_exact_no_up.jpg");
-			addLocationIfNotExists(locationRepository, "Centrul de Recoltare Nr 21", "111 Elm Street", "07:00", "19:00", 100, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeepowHGXvB5Mn5kVJkXr253vaQkE42vQ5HQ&usqp=CAU");
+			addLocationIfNotExists(locationRepository, "Tata Hospital", "123 Main Street", "10:00", "16:00", 3, "https://cdn-bclkh.nitrocdn.com/bDwrEnpCkesQjiaYFlzXOvguluYtHzzL/assets/images/optimized/rev-429a526/wp-content/uploads/2019/10/goodwill-houston-location-img.jpg", 46.771378892780525, 23.604860993051147);
+			addLocationIfNotExists(locationRepository, "Reliance Hospital", "456 SN Road", "09:00", "17:00", 20, "https://www.goodwill.ab.ca/wp-content/uploads/2021/05/Meadows-Donation-centre-small-1024x683.jpg");
+			addLocationIfNotExists(locationRepository, "Manav Kalyan Hospital", "789 Vallabh Road", "08:00", "18:00", 15, "https://www.blueroutemall.co.za/storage/app/uploads/public/60f/e97/caa/thumb_1123_571_384_0_0_exact_no_up.jpg");
+			addLocationIfNotExists(locationRepository, "Aamdaar Hospital", "111 Elphine Street", "07:00", "19:00", 100, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeepowHGXvB5Mn5kVJkXr253vaQkE42vQ5HQ&usqp=CAU");
 		};
 	}
 
@@ -96,6 +101,16 @@ public class BloodBankApplication {
 		}
 	}
 
-
-
+	@Bean
+	public WebMvcConfigurer corsConfigurer() {
+		return new WebMvcConfigurer() {
+			public void addCorsMappings(CorsRegistry registry) {
+				registry.addMapping("/**") // allow all endpoints
+						.allowedOrigins("http://localhost:3000") // frontend origin
+						.allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+						.allowedHeaders("*")
+						.allowCredentials(true); // if you need cookies
+			}
+		};
+	}
 }
